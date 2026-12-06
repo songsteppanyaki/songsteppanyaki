@@ -198,7 +198,14 @@ const nextGallery = () => {
 >
   Pricing
 </a>
-
+<a
+  href="/menu.webp"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="transition hover:text-amber-400"
+>
+  MENU
+</a>
 <Link
   href="/estimate"
   className="transition hover:text-amber-400"
