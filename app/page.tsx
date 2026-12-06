@@ -167,10 +167,11 @@ const nextGallery = () => {
 
       {/* Logo */}
       <Link href="/" className="group shrink-0">
-        <p className="text-2xl md:text-3xl font-black tracking-[0.18em] md:tracking-[0.25em]">
+        <p className="text-lg md:text-3xl font-black tracking-[0.15em] md:tracking-[0.25em]">
   SONG
 </p>
-<p className="text-[10px] md:text-xs font-semibold tracking-[0.25em] md:tracking-[0.35em] text-amber-400">
+
+<p className="text-[8px] md:text-xs font-semibold tracking-[0.22em] md:tracking-[0.35em] text-amber-400">
   TEPPANYAKI
 </p>
       </Link>
