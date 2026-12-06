@@ -774,7 +774,11 @@ y += 8;
 doc.text(`Travel Fee: $${travelFee.toFixed(2)}`, 20, y);
 y += 8;
 
-doc.text(`Subtotal: $${subtotal.toFixed(2)}`, 20, y);
+doc.text(
+  `Subtotal: $${(subtotal + appliedDiscount).toFixed(2)}`,
+  20,
+  y
+);
 y += 8;
 
 doc.text(
