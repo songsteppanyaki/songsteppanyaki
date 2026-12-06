@@ -230,6 +230,16 @@ const nextGallery = () => {
 
        {/* Booking Buttons */}
       <div className="flex items-center gap-2">
+          {/* Mobile Menu */}
+  <a
+    href="/menu.webp"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="md:hidden text-sm font-bold text-amber-400"
+  >
+    MENU
+  </a>
+
         <Link
           href="/booking"
           className="rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-amber-300"
