@@ -753,7 +753,14 @@ doc.setFontSize(11);
 
   doc.text(`Add-ons: $${addOnsTotal.toFixed(2)}`, 20, y);
 y += 8;
-
+doc.setFont("helvetica", "bold");
+doc.text(
+  `FOOD COST: $${(calculatedGuestTotal + addOnsTotal).toFixed(2)}`,
+  20,
+  y,
+);
+doc.setFont("helvetica", "normal");
+y += 8;
 const pdfMinimumChargeAdjustment = Math.max(
   0,
   MINIMUM_BOOKING_CHARGE -
@@ -795,7 +802,7 @@ y += 8;
 doc.text(`Sales Tax: $${salesTax.toFixed(2)}`, 20, y);
 y += 8;
 
-doc.text(`Discount: -$${appliedDiscount.toFixed(2)}`, 20, y);
+doc.text(`Food Discount: -$${appliedDiscount.toFixed(2)}`, 20, y);
 y += 8;
 
 doc.setFontSize(14);
