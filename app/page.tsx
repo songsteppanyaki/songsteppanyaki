@@ -377,7 +377,7 @@ const nextGallery = () => {
                 <p className="mt-1 text-2xl text-white">Minimum Event Spend</p>
               </div>
             </div>
-            <div className="relative top-[320px] md:top-0 mt-6 max-w-2xl space-y-4 text-3xl font-black leading-relaxed text-amber-400">
+            <div className="mt-[320px] md:mt-6 max-w-2xl space-y-4 text-3xl font-black leading-relaxed text-amber-400">
   <p>
     * New York Steak, Chicken, Shrimp, Tuna and Tofu — No Additional Charge.
   </p>
