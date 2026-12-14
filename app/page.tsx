@@ -331,10 +331,9 @@ const nextGallery = () => {
 
 <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="text-sm font-bold tracking-[0.4em] text-amber-400">
-              PRIVATE HIBACHI EXPERIENCE
-            </p>
-
+  <p className="text-sm font-bold tracking-[0.4em] text-amber-400">
+    PRIVATE HIBACHI EXPERIENCE
+  </p>
             <h1 className="mt-6 text-5xl font-black leading-[0.95] sm:text-6xl md:text-7xl lg:text-8xl">
               SONG
               <br />
