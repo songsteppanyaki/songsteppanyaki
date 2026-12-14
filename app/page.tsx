@@ -377,7 +377,7 @@ const nextGallery = () => {
                 <p className="mt-1 text-2xl text-white">Minimum Event Spend</p>
               </div>
             </div>
-            <div className="mt-[320px] md:mt-6 max-w-2xl space-y-4 text-3xl font-black leading-relaxed text-amber-400">
+            <div className="hidden md:block mt-6 max-w-2xl space-y-4 text-3xl font-black leading-relaxed text-amber-400">
   <p>
     * New York Steak, Chicken, Shrimp, Tuna and Tofu — No Additional Charge.
   </p>
@@ -424,7 +424,18 @@ const nextGallery = () => {
           </div>
         </div>
       </section>
+{/* Mobile Food Introduction */}
+<div className="md:hidden px-5 py-8">
+  <div className="space-y-6 text-2xl font-black leading-relaxed text-amber-400">
+    <p>
+      * New York Steak, Chicken, Shrimp, Tuna and Tofu — No Additional Charge.
+    </p>
 
+    <p>
+      * Every Meal Comes with Organic Salad, Organic Chicken Fried Rice, and Organic Hibachi Vegetables for Every Guest.
+    </p>
+  </div>
+</div>
 <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
 {/* TRADITIONAL */}
 <div className="order-1 rounded-2xl border border-amber-400/60 bg-zinc-900 p-8 text-center">
