@@ -370,7 +370,7 @@ const nextGallery = () => {
               <div>
                 <p className="text-4xl font-black text-white">$30</p>
                 <p className="mt-1 text-2xl text-white">Ages 5-13</p>
-              </div>
+               </div>
 
               <div>
                 <p className="text-4xl font-black text-white">$600</p>
@@ -383,12 +383,12 @@ const nextGallery = () => {
   </p>
 
   <p>
-    * Every Meal Comes with Organic Salad, Organic Chicken Fried Rice, and Organic Hibachi Vegetables for Every Guest.
+   * Every Meal Comes with Organic Salad, Organic Chicken Fried Rice, and Organic Hibachi Vegetables for Every Guest.
   </p>
 </div>
           </div>
 
-          <div className="block w-full">
+          <div className="block w-full mt-[210px] md:mt-0">
             <div className="rounded-[2.5rem] border border-white/20 bg-black/50 p-5 shadow-2xl backdrop-blur-md">
               <p className="text-xs font-bold tracking-[0.3em] text-amber-400">
                 THE EXPERIENCE
