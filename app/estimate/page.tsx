@@ -49,7 +49,7 @@ const guestCategories: GuestCategory[] = [
 ];
 
 const proteins = [
-  "New York Steak",
+  "New York Strip Steak",
   "Chicken",
   "Shrimp",
   "Tuna",
@@ -58,36 +58,36 @@ const proteins = [
 
 const addOns: PricedItem[] = [
   {
-    name: "Extra Chicken",
+    name: "Additional Chicken",
     price: 6,
   },
   {
   name: "Filet Mignon Upgrade",
-  price: 15,
+  price: 10,
 },
  {
-  name: "Extra New York Steak",
-  price: 15,
+  name: "Additional New York Strip Steak",
+  price: 8,
 },
 {
   name: "Lamb Chops",
-  price: 28,
+  price: 18,
 },
   {
-    name: "Extra Shrimp",
+    name: "Additional Shrimp",
     price: 8,
   },
   {
     name: "Lobster Tail",
-    price:50,
+    price: 30,
   },
   {
-    name: "Extra Filet Mignon",
-    price:30,
+    name: "Additional Filet Mignon",
+    price: 15,
   },
   {
     name: "Calamari Steak",
-    price:20,
+    price: 15,
   },
 
   {
@@ -104,18 +104,18 @@ const addOns: PricedItem[] = [
   },
   {
     name: "Scallops",
-    price:20,
+    price: 15,
   },
   {
     name: "Salmon",
-    price:20,
+    price: 15,
   },
   {
     name: "Extra Salad",
     price: 3,
   },
   {
-    name: "Gyoza",
+    name: "Gyoza (Potstickers)",
     price: 15,
   },
   {
@@ -127,44 +127,40 @@ const addOns: PricedItem[] = [
     price: 15,
   },
  {
-  name: "Extra Tofu",
+  name: "Additional Tofu",
   price: 8,
 },
 {
-  name: "Wagyu Upgrade",
+  name: "Wagyu Steak",
   price: 129
 },
 {
-  name: "Halal Steak",
-  price:99,
+  name: "Additional Tuna",
+  price: 15,
 },
 {
-  name: "Halal Wagyu Beef",
-  price: 199,
-},
-{
-  name: "Extra Tuna",
-  price:20,
-},
-{
-  name: "Full Halal Upgrade",
+  name: "Halal Package Upgrade",
   price: 259,
 },
 {
-  name: "Full Kosher Upgrade",
+  name: "Kosher Package Upgrade",
   price: 199,
 },
 ];
 
 const proteinToAddOn: Record<string, string> = {
-  Chicken: "Extra Chicken",
-  "New York Steak": "Extra New York Steak",
-  Shrimp: "Extra Shrimp",
-  Tuna: "Extra Tuna",
-  Tofu: "Extra Tofu",
+  Chicken: "Additional Chicken",
+  "New York Strip Steak": "Additional New York Strip Steak",
+  Shrimp: "Additional Shrimp",
+  Tuna: "Additional Tuna",
+  Tofu: "Additional Tofu",
 };
 
 export default function EstimatePage() {
+  const [serviceType, setServiceType] = useState<"traditional" | "buffet">(
+    "traditional",
+  );
+
   const [guestQuantities, setGuestQuantities] = useState<
     Record<string, number>
   >({});
@@ -201,23 +197,21 @@ export default function EstimatePage() {
     }, 0);
   }, [guestQuantities]);
 
+  const getGuestPrice = (category: GuestCategory) => {
+    if (category.name === "Children Under 5") return 0;
+    return serviceType === "buffet" ? 35 : category.price;
+  };
+
   const calculatedGuestTotal = useMemo(() => {
     return guestCategories.reduce((total, category) => {
       const quantity = guestQuantities[category.name] || 0;
-
-      return total + quantity * category.price;
+      const price =
+        serviceType === "buffet"
+          ? category.name === "Children Under 5" ? 0 : 35
+          : category.price;
+      return total + quantity * price;
     }, 0);
-  }, [guestQuantities]);
-
-  const chargedGuestTotal = Math.max(
-  calculatedGuestTotal,
-  MINIMUM_BOOKING_CHARGE,
-);
-
-const minimumChargeAdjustment = Math.max(
-  0,
-  MINIMUM_BOOKING_CHARGE - calculatedGuestTotal,
-);
+  }, [guestQuantities, serviceType]);
 
   /*
    * 不足 10 人的空缺名额。
@@ -281,26 +275,31 @@ const totalIncludedProteinAllowance = Math.max(
     }, 0);
   }, [addOnQuantities]);
 
+  const foodSubtotal = Math.max(
+    calculatedGuestTotal + addOnsTotal,
+    MINIMUM_BOOKING_CHARGE,
+  );
+
+  const minimumChargeAdjustment = Math.max(
+    0,
+    MINIMUM_BOOKING_CHARGE - calculatedGuestTotal - addOnsTotal,
+  );
+
   const setupPricePerPerson =
-    (tablesAndChairsSelected ? 6 : 0) +
-    (tableSetupSelected ? 14 : 0);
+    (tablesAndChairsSelected ? 10 : 0) +
+    (tableSetupSelected ? 10 : 0);
 
   const setupFee = totalGuests * setupPricePerPerson;
 
   const setupOptionLabel =
     tablesAndChairsSelected && tableSetupSelected
-      ? "Tables & Chairs + Tableware, Flowers & Table Lighting"
+      ? "Both Setup Options"
       : tablesAndChairsSelected
         ? "Tables & Chairs"
         : tableSetupSelected
           ? "Tableware, Flowers & Table Lighting"
-          : "No Event Setup";
+          : "No Event Setup (FREE)";
 
-
-const foodSubtotal = Math.max(
-  calculatedGuestTotal + addOnsTotal,
-  MINIMUM_BOOKING_CHARGE,
-);
 
 // Discount applies only to food
 const appliedDiscount = Math.min(
@@ -660,7 +659,18 @@ const tipBase =
   y += 8;
 
    doc.text(`Total Guests: ${totalGuests}`, 20, y);
-  y += 12;
+  y += 8;
+  doc.text(
+    `Service Style: ${serviceType === "traditional" ? "Hibachi Dinner Experience" : "Buffet-Style Dining"}`,
+    20,
+    y,
+  );
+  y += 8;
+  if (serviceType === "buffet") {
+    doc.text("No chef performance or guest-interaction games.", 20, y);
+    y += 8;
+  }
+  y += 4;
 
   // Included Meal Package
   doc.setFontSize(13);
@@ -743,37 +753,28 @@ doc.text("Price Summary", 20, y);
 y += 9;
 
 doc.setFontSize(11);
-  doc.text("Price Summary", 20, y);
-  y += 9;
-
-  doc.setFontSize(11);
 
   doc.text(`Guest Charges: $${calculatedGuestTotal.toFixed(2)}`, 20, y);
   y += 8;
 
   doc.text(`Add-ons: $${addOnsTotal.toFixed(2)}`, 20, y);
-y += 8;
-doc.setFont("helvetica", "bold");
-doc.text(
-  `FOOD COST: $${(calculatedGuestTotal + addOnsTotal).toFixed(2)}`,
-  20,
-  y,
-);
-doc.setFont("helvetica", "normal");
-y += 8;
-const pdfMinimumChargeAdjustment = Math.max(
-  0,
-  MINIMUM_BOOKING_CHARGE -
-    calculatedGuestTotal -
-    addOnsTotal,
-);
+  y += 8;
 
-doc.text(
-  `Minimum Charge Adjustment: $${pdfMinimumChargeAdjustment.toFixed(2)}`,
-  20,
-  y,
-);
-y += 8;
+  doc.text(
+    `Minimum Charge Adjustment: $${minimumChargeAdjustment.toFixed(2)}`,
+    20,
+    y,
+  );
+  y += 8;
+
+  doc.setFont("helvetica", "bold");
+  doc.text(
+    `FOOD TOTAL (MINIMUM $600): $${foodSubtotal.toFixed(2)}`,
+    20,
+    y,
+  );
+  doc.setFont("helvetica", "normal");
+  y += 8;
 
 doc.text(`Event Setup: $${setupFee.toFixed(2)}`, 20, y);
 y += 8;
@@ -782,10 +783,16 @@ doc.text(`Travel Fee: $${travelFee.toFixed(2)}`, 20, y);
 y += 8;
 
 doc.text(
-  `Subtotal: $${(subtotal + appliedDiscount).toFixed(2)}`,
+  `Subtotal Before Discount: $${(foodSubtotal + travelFee + setupFee).toFixed(2)}`,
   20,
   y
 );
+y += 8;
+
+doc.text(`Food Discount: -$${appliedDiscount.toFixed(2)}`, 20, y);
+y += 8;
+
+doc.text(`Subtotal After Discount: $${subtotal.toFixed(2)}`, 20, y);
 y += 8;
 
 doc.text(
@@ -800,9 +807,6 @@ doc.text(
 y += 8;
 
 doc.text(`Sales Tax: $${salesTax.toFixed(2)}`, 20, y);
-y += 8;
-
-doc.text(`Food Discount: -$${appliedDiscount.toFixed(2)}`, 20, y);
 y += 8;
 
 doc.setFontSize(14);
@@ -989,6 +993,42 @@ y += 7;
           </section>
 
         <div className="space-y-10 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl md:p-10">
+          {/* Service Style */}
+          <section>
+            <h2 className="text-2xl font-bold text-yellow-400">Choose Your Experience</h2>
+            <p className="mt-2 text-sm text-gray-400">Select the service style for your event.</p>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setServiceType("traditional")}
+                className={`rounded-2xl border p-5 text-left transition ${
+                  serviceType === "traditional"
+                    ? "border-yellow-400 bg-yellow-400/10"
+                    : "border-white/10 bg-black/30 hover:border-yellow-400/50"
+                }`}
+              >
+                <span className="block text-lg font-bold text-white" >Hibachi Dinner Experience</span>
+                <span className="mt-2 block text-sm text-gray-300">
+                  Live chef performance and interactive guest games.
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setServiceType("buffet")}
+                className={`rounded-2xl border p-5 text-left transition ${
+                  serviceType === "buffet"
+                    ? "border-yellow-400 bg-yellow-400/10"
+                    : "border-white/10 bg-black/30 hover:border-yellow-400/50"
+                }`}
+              >
+                <span className="block text-lg font-bold text-white">Buffet-Style Dining</span>
+                <span className="mt-2 block text-sm text-gray-300">
+                  Same food and protein choices, without chef performance or guest-interaction games.
+                </span>
+              </button>
+            </div>
+          </section>
+
           {/* Guest Pricing */}
           <section>
             <div className="flex flex-col gap-4 border-b border-white/10 pb-5 md:flex-row md:items-end md:justify-between">
@@ -1012,7 +1052,7 @@ y += 7;
                 </p>
 
                 <p className="mt-1 text-2xl font-bold text-yellow-400">
-                  ${chargedGuestTotal.toFixed(2)}
+                  ${foodSubtotal.toFixed(2)}
                 </p>
               </div>
             </div>
@@ -1022,8 +1062,8 @@ y += 7;
                 const quantity =
                   guestQuantities[category.name] || 0;
 
-                const subtotal =
-                  quantity * category.price;
+                const guestPrice = getGuestPrice(category);
+                const subtotal = quantity * guestPrice;
 
                 return (
                   <div
@@ -1040,9 +1080,9 @@ y += 7;
                       </p>
 
                       <p className="mt-1 text-sm font-semibold text-yellow-400">
-                        {category.price === 0
+                        {guestPrice === 0
                           ? "Free"
-                          : `$${category.price.toFixed(2)} per guest`}
+                          : `$${guestPrice.toFixed(2)} per guest`}
                       </p>
                     </div>
 
@@ -1087,7 +1127,7 @@ y += 7;
 
               <SummaryBox
                 label="Minimum Event Spend"
-                value={`$${chargedGuestTotal.toFixed(2)}`}
+                value={`$${foodSubtotal.toFixed(2)}`}
                 highlighted
               />
             </div>
@@ -1117,7 +1157,7 @@ y += 7;
               </h2>
 
               <p className="mt-2 text-2xl text-gray-400">
-                Choose from New York Steak, Chicken, Shrimp, Tuna and Tofu. Each paid adult includes 2 protein portions. Children ages 5–13 include 1 protein portion. Children under 5 do not include a protein portion. Once the included protein allowance is used, additional Chicken, Steak, or Shrimp will be charged as add-ons.
+                Choose from New York Strip Steak, Chicken, Shrimp, Tuna and Tofu. Each paid adult includes 2 protein portions. Children ages 5–13 include 1 protein portion. Children under 5 do not include a protein portion. Once the included protein allowance is used, additional Chicken, New York Strip Steak, or Shrimp will be charged as add-ons.
               </p>
             </div>
 
@@ -1377,7 +1417,7 @@ Only the amount exceeding the minimum is charged additionally.
                     </h3>
 
                     <span className="font-bold text-yellow-400">
-                      $6 per guest
+                      $10 per guest
                     </span>
                   </div>
 
@@ -1412,7 +1452,7 @@ Only the amount exceeding the minimum is charged additionally.
                     </h3>
 
                     <span className="font-bold text-yellow-400">
-                      $14 per guest
+                      $10 per guest
                     </span>
                   </div>
 
@@ -1430,7 +1470,7 @@ Only the amount exceeding the minimum is charged additionally.
                 </p>
 
                 <p className="mt-2 text-sm text-gray-300">
-                  Both setup services are selected. The system automatically calculates $6 + $14 = $20 per guest.
+                  Both setup services are selected. The system automatically calculates $10 + $10 = $20 per guest.
                 </p>
               </div>
             )}
@@ -1462,16 +1502,19 @@ Only the amount exceeding the minimum is charged additionally.
 
             <div className="mt-6 space-y-4">
               <PriceRow
-                label={`Food Total (${totalGuests} guests)`}
-                value={totalGuests === 0 ? 0 : chargedGuestTotal}
+                label={`Guest Charges (${totalGuests} guests)`}
+                value={calculatedGuestTotal}
               />
-
-             
-              
-
+              <PriceRow label="Add-ons Total" value={addOnsTotal} />
+              {minimumChargeAdjustment > 0 && (
+                <PriceRow
+                  label="Minimum Event Spend Adjustment"
+                  value={minimumChargeAdjustment}
+                />
+              )}
               <PriceRow
-                label="Add-ons Total"
-                value={addOnsTotal}
+                label="Food Total (Minimum $600)"
+                value={foodSubtotal}
               />
               {discount > 0 && (
   <PriceRow
@@ -1564,7 +1607,7 @@ if (code === "FIRST50") {
 
             <div className="mt-6 border-t border-yellow-400/20 pt-5">
               <p className="text-sm text-gray-300">
-                Included proteins:{" "}
+                Included protein portions:{" "}
                 <strong className="text-white">
                   {totalIncludedProteinAllowance}
                 </strong>
@@ -1579,6 +1622,9 @@ if (code === "FIRST50") {
             </div>
 
             <p className="mt-5 text-xs leading-5 text-gray-400">
+              {serviceType === "buffet"
+                ? "Buffet-Style Dining does not include chef performance or guest-interaction games. "
+                : "Hibachi Dinner Experience includes live chef performance and guest-interaction games. "}
               This is an estimated total. The travel fee is
               calculated from the event address and included
               above. Final pricing may change if the address,
