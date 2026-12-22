@@ -175,7 +175,9 @@ export default function EstimatePage() {
 
   const [tablesAndChairsSelected, setTablesAndChairsSelected] = useState(false);
   const [tableSetupSelected, setTableSetupSelected] = useState(false);
-
+const [customerName, setCustomerName] = useState("");
+const [eventDate, setEventDate] = useState("");
+const [customerPhone, setCustomerPhone] = useState("");
   const [eventAddress, setEventAddress] = useState("");
   const [eventCity, setEventCity] = useState("");
   const [eventZipCode, setEventZipCode] = useState("");
@@ -648,7 +650,14 @@ const tipBase =
   doc.setFontSize(11);
 
   let y = 45;
+doc.text(`Customer Name: ${customerName || "Not provided"}`, 20, y);
+y += 8;
 
+doc.text(`Event Date: ${eventDate || "Not provided"}`, 20, y);
+y += 8;
+
+doc.text(`Customer Phone: ${customerPhone || "Not provided"}`, 20, y);
+y += 12;
   doc.text(`Event Address: ${eventAddress || "Not provided"}`, 20, y);
   y += 8;
 
@@ -658,8 +667,31 @@ const tipBase =
   doc.text(`ZIP Code: ${eventZipCode || "Not provided"}`, 20, y);
   y += 8;
 
-   doc.text(`Total Guests: ${totalGuests}`, 20, y);
-  y += 8;
+   doc.text(
+  `Adults (14+): ${guestQuantities["Adults"] || 0}`,
+  20,
+  y,
+);
+y += 8;
+
+doc.text(
+  `Children (5-13): ${guestQuantities["Children"] || 0}`,
+  20,
+  y,
+);
+y += 8;
+
+doc.text(
+  `Children Under 5: ${guestQuantities["Children Under 5"] || 0}`,
+  20,
+  y,
+);
+y += 8;
+
+doc.setFont("helvetica", "bold");
+doc.text(`Total Guests: ${totalGuests}`, 20, y);
+doc.setFont("helvetica", "normal");
+y += 12;
   doc.text(
     `Service Style: ${serviceType === "traditional" ? "Hibachi Dinner Experience" : "Buffet-Style Dining"}`,
     20,
@@ -746,7 +778,11 @@ if (selectedAddOns.length === 0) {
 }
 
 y += 12;
-
+// Keep Price Summary and TOTAL DUE together
+if (y + 120 > doc.internal.pageSize.getHeight() - 20) {
+  doc.addPage();
+  y = 20;
+}
 // Price Summary
 doc.setFontSize(13);
 doc.text("Price Summary", 20, y);
@@ -809,11 +845,22 @@ y += 8;
 doc.text(`Sales Tax: $${salesTax.toFixed(2)}`, 20, y);
 y += 8;
 
-doc.setFontSize(14);
-doc.text(`Estimated Total: $${estimatedTotal.toFixed(2)}`, 20, y);
+// TOTAL DUE
+const pageHeight = doc.internal.pageSize.getHeight();
+
+if (y > pageHeight - 55) {
+  doc.addPage();
+  y = 20;
+}
+
+doc.setFontSize(16);
+doc.setFont("helvetica", "bold");
+doc.text(`TOTAL DUE: $${estimatedTotal.toFixed(2)}`, 20, y);
+
+doc.setFont("helvetica", "normal");
 y += 12;
 // Ensure the complete tip section fits on the same page
-const pageHeight = doc.internal.pageSize.getHeight();
+
 
 if (y + 50 > pageHeight - 15) {
   doc.addPage();
@@ -936,6 +983,53 @@ y += 7;
           </p>
         </div>
 
+           
+{/* Customer Information */}
+<section className="mb-8">
+  <h2 className="text-2xl font-bold text-yellow-400">
+    Customer Information
+  </h2>
+
+  <div className="mt-5 grid gap-5 md:grid-cols-3">
+    <label className="block">
+      <span className="mb-2 block text-sm text-gray-200">
+        Customer Name
+      </span>
+      <input
+        type="text"
+        value={customerName}
+        onChange={(e) => setCustomerName(e.target.value)}
+        placeholder="Customer name"
+        className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white"
+      />
+    </label>
+
+    <label className="block">
+      <span className="mb-2 block text-sm text-gray-200">
+        Event Date
+      </span>
+      <input
+        type="date"
+        value={eventDate}
+        onChange={(e) => setEventDate(e.target.value)}
+        className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white"
+      />
+    </label>
+
+    <label className="block">
+      <span className="mb-2 block text-sm text-gray-200">
+        Customer Phone
+      </span>
+      <input
+        type="tel"
+        value={customerPhone}
+        onChange={(e) => setCustomerPhone(e.target.value)}
+        placeholder="Phone number"
+        className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white"
+      />
+    </label>
+  </div>
+</section>
 
           {/* Event Address */}
           <section>
