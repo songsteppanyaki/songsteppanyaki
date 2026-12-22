@@ -177,6 +177,7 @@ export default function EstimatePage() {
   const [tableSetupSelected, setTableSetupSelected] = useState(false);
 const [customerName, setCustomerName] = useState("");
 const [eventDate, setEventDate] = useState("");
+const [serviceStartTime, setServiceStartTime] = useState("");
 const [customerPhone, setCustomerPhone] = useState("");
   const [eventAddress, setEventAddress] = useState("");
   const [eventCity, setEventCity] = useState("");
@@ -653,7 +654,29 @@ const tipBase =
 doc.text(`Customer Name: ${customerName || "Not provided"}`, 20, y);
 y += 8;
 
-doc.text(`Event Date: ${eventDate || "Not provided"}`, 20, y);
+const formattedEventDate = eventDate
+  ? new Date(`${eventDate}T12:00:00`).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+  : "Not provided";
+
+doc.text(`Event Date: ${formattedEventDate}`, 20, y);
+y += 8;
+
+const formattedServiceTime = serviceStartTime
+  ? new Date(`1970-01-01T${serviceStartTime}:00`).toLocaleTimeString(
+      "en-US",
+      {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      },
+    )
+  : "Not provided";
+
+doc.text(`Service Start Time: ${formattedServiceTime}`, 20, y);
 y += 8;
 
 doc.text(`Customer Phone: ${customerPhone || "Not provided"}`, 20, y);
@@ -1006,7 +1029,7 @@ y += 7;
 
     <label className="block">
       <span className="mb-2 block text-sm text-gray-200">
-        Event Date
+        Event Date(Optional)
       </span>
       <input
         type="date"
@@ -1015,7 +1038,17 @@ y += 7;
         className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white"
       />
     </label>
-
+<label className="block">
+  <span className="mb-2 block text-sm text-gray-200">
+    Service Start Time (Optional)
+  </span>
+  <input
+    type="time"
+    value={serviceStartTime}
+    onChange={(e) => setServiceStartTime(e.target.value)}
+    className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white"
+  />
+</label>
     <label className="block">
       <span className="mb-2 block text-sm text-gray-200">
         Customer Phone
