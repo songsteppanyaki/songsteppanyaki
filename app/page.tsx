@@ -334,7 +334,7 @@ const nextGallery = () => {
   <p className="text-sm font-bold tracking-[0.4em] text-amber-400">
     PRIVATE HIBACHI EXPERIENCE
   </p>
-            <h1 className="mt-6 text-5xl font-black leading-[0.95] sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="mt-6 hidden text-5xl font-black leading-[0.95] sm:text-6xl md:block md:text-7xl lg:text-8xl">
               SONG
               <br />
               <span className="text-amber-400">TEPPANYAKI</span>
