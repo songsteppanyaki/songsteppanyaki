@@ -263,7 +263,7 @@ const nextGallery = () => {
     </div>
 
 {/* 联系方式 + Reviews */}
-<div className="flex flex-col items-center justify-center gap-3 py-2 text-neutral-300 lg:flex-row lg:flex-nowrap lg:gap-6">
+<div className="hidden md:flex flex-col items-center justify-center gap-3 py-2 text-neutral-300 lg:flex-row lg:flex-nowrap lg:gap-6">
 
   {/* Google Reviews */}
   <a
