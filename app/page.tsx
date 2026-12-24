@@ -348,7 +348,7 @@ const nextGallery = () => {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/booking"
-                className="rounded-full bg-amber-400 px-8 py-4 text-center font-black text-black transition hover:bg-amber-300"
+                className="hidden rounded-full bg-amber-400 px-8 py-4 text-center font-black text-black transition hover:bg-amber-300 md:block"
               >
                 BOOK YOUR EVENT
               </Link>
