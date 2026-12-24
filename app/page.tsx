@@ -321,7 +321,7 @@ const nextGallery = () => {
   muted
   loop
   playsInline
-  className="absolute inset-0 z-0 h-full w-full object-contain object-top md:object-cover md:object-center"
+  className="absolute inset-0 z-0 h-full w-full object-contain object-[50%_25%] md:object-cover md:object-center"
 >
   <source src="/videos/hibachi-bg.mp4" type="video/mp4" />
 </video>
