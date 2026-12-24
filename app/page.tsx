@@ -361,22 +361,6 @@ const nextGallery = () => {
               </a>
             </div>
 
-            <div className="mt-10 grid max-w-xl grid-cols-3 gap-5 border-t border-white/20 pt-7">
-              <div>
-                <p className="text-2xl font-black text-white md:text-4xl">$60</p>
-                <p className="mt-1 text-sm text-white md:text-2xl">Per Adult</p>
-              </div>
-
-              <div>
-                <p className="text-2xl font-black text-white md:text-4xl">$30</p>
-                <p className="mt-1 text-sm text-white md:text-2xl">Ages 5-13</p>
-               </div>
-
-              <div>
-                <p className="text-2xl font-black text-white md:text-4xl">$600</p>
-                <p className="mt-1 text-sm text-white md:text-2xl">Minimum Event Spend</p>
-              </div>
-            </div>
             <div className="hidden md:block mt-6 max-w-2xl space-y-4 text-3xl font-black leading-relaxed text-amber-400">
   <p>
     * New York Steak, Chicken, Shrimp, Tuna and Tofu — No Additional Charge.
@@ -425,6 +409,22 @@ const nextGallery = () => {
         </div>
       </section>
 {/* Mobile Food Introduction */}
+            <div className="mx-auto mb-10 grid max-w-7xl grid-cols-3 gap-5 border-t border-white/20 px-5 pt-7">
+              <div>
+                <p className="text-2xl font-black text-white md:text-4xl">$60</p>
+                <p className="mt-1 text-sm text-white md:text-2xl">Per Adult</p>
+              </div>
+
+              <div>
+                <p className="text-2xl font-black text-white md:text-4xl">$30</p>
+                <p className="mt-1 text-sm text-white md:text-2xl">Ages 5-13</p>
+               </div>
+
+              <div>
+                <p className="text-2xl font-black text-white md:text-4xl">$600</p>
+                <p className="mt-1 text-sm text-white md:text-2xl">Minimum Event Spend</p>
+              </div>
+            </div>
 <div className="md:hidden px-5 py-8">
   <div className="space-y-6 text-2xl font-black leading-relaxed text-amber-400">
     <p>
