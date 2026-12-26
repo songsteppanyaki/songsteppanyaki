@@ -118,6 +118,7 @@ const galleryImages = [
 
 export default function HomePage() {
   const [currentGallery, setCurrentGallery] = useState(0);
+  const [currentHeroVideo, setCurrentHeroVideo] = useState(0);
 const [cloudinaryGallery, setCloudinaryGallery] = useState<
   { url: string; type: string }[]
 >([]);
@@ -140,7 +141,33 @@ const allGallery = [
     type: "image",
   })),
 ];
+const galleryVideos = cloudinaryGallery.filter(
+  (item) => item.type === "video"
+);
 
+const heroVideoUrl =
+  galleryVideos[currentHeroVideo]?.url ?? "/videos/hibachi-bg.mp4";
+useEffect(() => {
+  if (galleryVideos.length === 0) return;
+
+  if (galleryVideos.length === 1) {
+    setCurrentHeroVideo(0);
+    return;
+  }
+
+  const key = "songteppanyaki-home-video";
+  const previous = localStorage.getItem(key);
+  const previousIndex = previous === null ? -1 : Number(previous);
+
+  const choices = galleryVideos
+    .map((_, index) => index)
+    .filter((index) => index !== previousIndex);
+
+  const nextIndex = choices[Math.floor(Math.random() * choices.length)];
+
+  setCurrentHeroVideo(nextIndex);
+  localStorage.setItem(key, String(nextIndex));
+}, [galleryVideos.length]); 
 const prevGallery = () => {
   const galleryLength = allGallery.length;
 
@@ -193,12 +220,12 @@ const nextGallery = () => {
         </a>
 
 
-<a
+<Link
   href="/#pricing"
   className="transition hover:text-amber-400"
 >
   Pricing
-</a>
+</Link>
 <a
   href="/menu.webp"
   target="_blank"
@@ -317,14 +344,21 @@ const nextGallery = () => {
       <section
      className="relative flex min-h-screen items-center overflow-hidden px-5 pt-24">
  <video
-    autoPlay
+  key={heroVideoUrl}
+  src={heroVideoUrl}
+  autoPlay
   muted
-  loop
+  loop={galleryVideos.length <= 1}
   playsInline
-  className="absolute inset-0 z-0 h-full w-full object-contain object-[50%_30%] md:object-cover md:object-center"
->
-  <source src="/videos/hibachi-bg.mp4" type="video/mp4" />
-</video>
+  onEnded={() => {
+  if (galleryVideos.length > 1) {
+    setCurrentHeroVideo(
+      (current) => (current + 1) % galleryVideos.length
+    );
+  }
+}}
+  className="absolute inset-0 z-0 h-full w-full object-contain object-[50%_30%] md:object-contain md:object-center"
+/>
 
 <div className="absolute inset-0 z-10 bg-black/10" />
 <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/40 via-black/10to-transparent" />
@@ -960,7 +994,7 @@ const nextGallery = () => {
             </p>
 
             <h2 className="mt-4 text-4xl font-black md:text-5xl">
-              We'd Love to Hear From You
+              We&apos;d Love to Hear From You
             </h2>
           </div><div className="mt-12 grid gap-6 md:grid-cols-2">
   <a
@@ -976,7 +1010,7 @@ const nextGallery = () => {
     </h3>
 
     <p className="mt-3 text-neutral-600">
-      Had a great experience with us? We'd love to hear from you.
+      Had a great experience with us? We&apos;d Love to Hear From You.
     </p>
 
     <span className="mt-6 inline-block rounded-full bg-black px-6 py-3 font-bold text-white">
@@ -997,7 +1031,7 @@ const nextGallery = () => {
     </h3>
 
     <p className="mt-3 text-neutral-600">
-      Had a great experience with us? We'd love to hear from you.
+      Had a great experience with us? We&apos;d Love to Hear From You.
     </p>
 
     <span className="mt-6 inline-block rounded-full bg-black px-6 py-3 font-bold text-white">
