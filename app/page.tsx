@@ -407,7 +407,7 @@ const nextGallery = () => {
           </div>
 
           <div className="block w-full mt-[210px] md:mt-0">
-            <div className="rounded-[2.5rem] border border-white/20 bg-black/30 p-5 shadow-2xl backdrop-blur-md">
+            <div className="rounded-[2.5rem] border border-white/20 bg-black/15 p-5 shadow-2xl backdrop-blur-sm">
               <p className="text-xs font-bold tracking-[0.3em] text-amber-400">
                 THE EXPERIENCE
               </p>
