@@ -389,7 +389,7 @@ const nextGallery = () => {
 
               <a
                 href="#gallery"
-                className="rounded-full border border-white/40 bg-black/20 px-8 py-4 text-center font-black backdrop-blur transition hover:border-amber-400 hover:text-amber-400"
+                className="rounded-full border border-white/40 bg-black/5 px-8 py-4 text-center font-black backdrop-blur-none transition hover:border-amber-400 hover:text-amber-400"
               >
                 VIEW GALLERY
               </a>
