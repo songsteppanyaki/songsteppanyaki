@@ -1731,7 +1731,14 @@ const subtotal =
               section.
             </p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+            <details className="group mt-4">
+  <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm font-semibold text-white">
+    <span>Select allergies</span>
+    <span className="text-yellow-400 group-open:hidden">Show</span>
+    <span className="hidden text-yellow-400 group-open:inline">Hide</span>
+  </summary>
+
+  <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
               {allergies.map((allergy) => (
                 <label
                   key={allergy}
@@ -1776,6 +1783,7 @@ const subtotal =
                 </label>
               </div>
             )}
+            </details>
           </section>
 
           {/* Dietary Preferences */}
@@ -2178,7 +2186,6 @@ type CheckboxSectionProps = {
   name: string;
   options: string[];
 };
-
 function CheckboxSection({
   title,
   description,
@@ -2195,25 +2202,33 @@ function CheckboxSection({
         {description}
       </p>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-        {options.map((option) => (
-          <label
-            key={option}
-            className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-black/30 px-4 py-3 transition hover:border-yellow-400/60"
-          >
-            <input
-              type="checkbox"
-              name={name}
-              value={option}
-              className="h-4 w-4 accent-yellow-400"
-            />
+      <details className="group mt-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm font-semibold text-white">
+          <span>Select preferences</span>
+          <span className="text-yellow-400 group-open:hidden">Show</span>
+          <span className="hidden text-yellow-400 group-open:inline">Hide</span>
+        </summary>
 
-            <span className="text-sm text-gray-200">
-              {option}
-            </span>
-          </label>
-        ))}
-      </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+          {options.map((option) => (
+            <label
+              key={option}
+              className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-black/30 px-4 py-3 transition hover:border-yellow-400/60"
+            >
+              <input
+                type="checkbox"
+                name={name}
+                value={option}
+                className="h-4 w-4 accent-yellow-400"
+              />
+
+              <span className="text-sm text-gray-200">
+                {option}
+              </span>
+            </label>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
