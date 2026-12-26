@@ -50,14 +50,14 @@ const guestCategories: GuestCategory[] = [
 ];
 
 const proteins = [
-  "New York Steak",
+  "New York Strip Steak",
   "Chicken",
   "Shrimp",
   "Tuna",
   "Tofu",
 ];
 const buffetProteinOptions = [
-  "New York Steak",
+  "New York Strip Steak",
   "Chicken",
   "Shrimp",
   "Salmon",
@@ -70,15 +70,15 @@ const addOns: PricedItem[] = [
   },
   {
   name: "Filet Mignon Upgrade",
-  price: 15,
+  price: 10,
 },
  {
-  name: "Extra New York Steak",
-  price: 15,
+  name: "Extra New York Strip Steak",
+  price: 8,
 },
 {
   name: "Lamb Chops",
-  price: 28,
+  price: 18,
 },
   {
     name: "Extra Shrimp",
@@ -86,15 +86,15 @@ const addOns: PricedItem[] = [
   },
   {
     name: "Lobster Tail",
-    price:50,
-  },
-  {
-    name: "Extra Filet Mignon",
     price:30,
   },
   {
+    name: "Extra Filet Mignon",
+    price:15,
+  },
+  {
     name: "Calamari Steak",
-    price:20,
+    price:15,
   },
 
   {
@@ -111,11 +111,11 @@ const addOns: PricedItem[] = [
   },
   {
     name: "Scallops",
-    price:20,
+    price:15,
   },
   {
     name: "Salmon",
-    price:20,
+    price:15,
   },
   {
     name: "Extra Salad",
@@ -142,30 +142,22 @@ const addOns: PricedItem[] = [
   price: 129
 },
 {
-  name: "Halal Steak",
-  price:99,
-},
-{
-  name: "Halal Wagyu Beef",
-  price: 199,
-},
-{
   name: "Extra Tuna",
-  price:20,
+  price:15,
 },
 {
-  name: "Full Halal Upgrade",
+  name: "Full Halal package Upgrade",
   price: 259,
 },
 {
-  name: "Full Kosher Upgrade",
+  name: "Full Kosher package Upgrade",
   price: 199,
 },
 ];
 
 const proteinToAddOn: Record<string, string> = {
   Chicken: "Extra Chicken",
-  "New York Steak": "Extra New York Steak",
+  "New York Strip Steak": "Extra New York Strip Steak",
   Shrimp: "Extra Shrimp",
   Tuna: "Extra Tuna",
   Tofu: "Extra Tofu",
@@ -363,8 +355,8 @@ const buffetProteinAddOnsTotal = buffetPaidProteins.reduce(
   buffetProteinAddOnsTotal,
 ]);
   const setupPricePerPerson =
-    (tablesAndChairsSelected ? 6 : 0) +
-    (tableSetupSelected ? 14 : 0);
+    (tablesAndChairsSelected ? 10 : 0) +
+    (tableSetupSelected ? 10 : 0);
 
   const setupFee = totalGuests * setupPricePerPerson;
 
@@ -731,6 +723,7 @@ function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
   const formData = new FormData(event.currentTarget);
 
+ 
   const selectedGuests = guestCategories
     .filter(
       (category) =>
@@ -740,14 +733,24 @@ function handleSubmit(event: FormEvent<HTMLFormElement>) {
       const quantity =
         guestQuantities[category.name] || 0;
 
+      // Buffet: $35 per guest, children under 5 are free.
+      // Traditional: use the original category prices.
+      const pricePerGuest =
+        serviceType === "buffet"
+          ? category.name === "Children Under 5"
+            ? 0
+            : 35
+          : category.price;
+
       return {
         category: category.name,
         ageRange: category.description,
         quantity,
-        pricePerGuest: category.price,
-        subtotal: quantity * category.price,
+        pricePerGuest,
+        subtotal: quantity * pricePerGuest,
       };
     });
+
 
   const selectedProteins = proteins
     .filter(
@@ -1274,7 +1277,7 @@ const subtotal = quantity * unitPrice;
               <p className="mt-2 text-sm leading-6 text-gray-400">
   {serviceType === "buffet"
     ? "Choose two protein options included with your Buffet package. Additional protein options are charged per guest."
-    : "Choose from New York Steak, Chicken, Shrimp, Tuna and Tofu. Each adult includes 2 protein portions. Children ages 5–13 include 1 protein portion. Children under 5 do not include a protein portion. Additional portions are charged as add-ons."}
+    : "Choose from New York Strip Steak, Chicken, Shrimp, Tuna and Tofu. Each adult includes 2 protein portions. Children ages 5–13 include 1 protein portion. Children under 5 do not include a protein portion. Additional portions are charged as add-ons."}
 </p>
             </div>
 
@@ -1475,7 +1478,14 @@ const subtotal = quantity * unitPrice;
     </div>
   </div>
 
-  <div className="mt-6 space-y-4">
+  <details className="group mt-6">
+  <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm font-semibold text-white">
+    <span>Choose add-ons</span>
+    <span className="text-yellow-400 group-open:hidden">Show</span>
+    <span className="hidden text-yellow-400 group-open:inline">Hide</span>
+  </summary>
+
+  <div className="mt-4 space-y-4">
               {addOns.map((item) => {
                 const quantity =
                   addOnQuantities[item.name] || 0;
@@ -1541,9 +1551,10 @@ const subtotal =
                     </div>
                   </div>
                 );
-              })}
-            </div>
-          </section>
+                         })}
+          </div>
+        </details>
+      </section>
 
 
           {/* Event Setup */}
@@ -1596,7 +1607,7 @@ const subtotal =
                     </h3>
 
                     <span className="font-bold text-yellow-400">
-                      $6 per guest
+                      $10 per guest
                     </span>
                   </div>
 
@@ -1631,7 +1642,7 @@ const subtotal =
                     </h3>
 
                     <span className="font-bold text-yellow-400">
-                      $14 per guest
+                      $10 per guest
                     </span>
                   </div>
 
@@ -1649,7 +1660,7 @@ const subtotal =
                 </p>
 
                 <p className="mt-2 text-sm text-gray-300">
-                  Both setup services are selected. The system automatically calculates $6 + $14 = $20 per guest.
+                  Both setup services are selected. The system automatically calculates $10 + $10 = $20 per guest.
                 </p>
               </div>
             )}
